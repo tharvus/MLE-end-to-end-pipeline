@@ -6,10 +6,8 @@ import pandas as pd
 from scipy import stats
 from sklearn.metrics import roc_auc_score
 
-
 # reference period used as the baseline for all PSI calculations
 REFERENCE_DATE = '2023-01-01'
-
 
 def computePSI(referenceVals, currentVals, bins=10):
     # uses reference distribution to define bins, then measures how much current drifts
@@ -24,8 +22,8 @@ def computePSI(referenceVals, currentVals, bins=10):
     curPct = curCounts / len(currentVals)
 
     epsilon = 1e-6
-    refPct = np.where(refPct == 0, epsilon, refPct)
-    curPct = np.where(curPct == 0, epsilon, curPct)
+    refPct = np.where(refPct== 0, epsilon, refPct)
+    curPct = np.where(curPct== 0, epsilon, curPct)
 
     psi = float(np.sum((curPct - refPct) * np.log(curPct / refPct)))
     return round(psi, 4)
@@ -60,7 +58,8 @@ def computeFeaturePSI(goldDir, executionDate):
 
     curPartition = executionDate.replace('-', '_') + '.parquet'
     curPath = os.path.join(goldDir, 'feature_store', curPartition)
-
+    
+    # check if path does not exist. Does not break the pipeline and fails gracefully
     if not os.path.exists(refPath) or not os.path.exists(curPath):
         return None, None
 
