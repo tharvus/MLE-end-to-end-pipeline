@@ -59,7 +59,6 @@ def runGold(**context):
     process_gold_table(silverDir, goldDir, [ds], spark)
     spark.stop()
 
-
 def runTraining(**context):
     goldDir = "/app/datamart/gold"
     modelDir = "/app/model_store"
@@ -113,7 +112,7 @@ with DAG(
     max_active_runs=1,
     default_args={'retries': 1}
 ) as data_dag:
-
+    #specify all the operators. Note that we also specify the csv paths and they are hardcoded
     bronzeClickstream = PythonOperator(
         task_id='bronze_clickstream',
         python_callable=runBronze,
