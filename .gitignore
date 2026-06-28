@@ -1,0 +1,7 @@
+*data
+*__pycache__
+*lab_5
+*datamart
+*model_store
+*reports
+*.pkl
